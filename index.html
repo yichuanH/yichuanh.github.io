@@ -106,6 +106,22 @@
       text-decoration: underline;
     }
 
+
+    .pub-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px }
+    .pub-head h2{ margin:0 }
+    .pub-tabs{ display:inline-flex; gap:4px; padding:4px; background:var(--chip); border:1px solid var(--border); border-radius:999px }
+    .pub-tab{ font:inherit; font-size:14px; font-weight:600; color:var(--muted); background:transparent; border:0; padding:6px 14px; border-radius:999px; cursor:pointer }
+    .pub-tab:hover{ color:var(--text) }
+    .pub-tab.active{ background:var(--panel); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.15) }
+    #publications .pub + .pub{ margin-top:16px }
+    #publications.show-selected .pub-other{ display:none }
+    .exp{ display:grid; grid-template-columns: 64px 1fr; gap:16px; align-items:start }
+    .exp-logo{ width:56px; height:56px; object-fit:contain; margin:4px; filter:invert(1) }  /* black logo → white on dark theme */
+    @media (prefers-color-scheme: light){ .exp-logo{ filter:none } }
+    .exp .date{ font-size:14px; margin-bottom:2px }
+    .exp-role{ font-weight:600; font-size:16px }
+    .exp-org{ font-size:15px; margin-top:2px }
+    .exp-desc{ color:var(--muted); font-size:15px; line-height:1.6; margin-top:6px }
   </style>
 
 
@@ -131,11 +147,9 @@
       </div>
 
       <div class="badges">
-        <span class="badge" title="Email">
-          📧 <a href="mailto:yichuanh.cs12@nycu.edu.tw">
-            yichuanh.cs12@nycu.edu.tw
-          </a>
-        </span>
+        <a class="badge" href="mailto:yichuanh.cs12@nycu.edu.tw" title="yichuanh.cs12@nycu.edu.tw">
+          📧 Email
+        </a>
 
         <a class="badge" href="CV/Yichuan_CV.pdf" target="_blank">
           📄 CV
@@ -153,6 +167,13 @@
            target="_blank"
            rel="noopener">
           👩‍💻 GitHub
+        </a>
+
+        <a class="badge"
+           href="https://scholar.google.com/citations?user=gaMt1CAAAAAJ&amp;hl=en"
+           target="_blank"
+           rel="noopener">
+          🎓 Google Scholar
         </a>
       </div>
     </div>
@@ -186,7 +207,7 @@
     </p>
 
     <p>
-      I am currently a research intern at
+      I was a research intern at
       <span class="highlight">
         <a href="https://alayalab.ai/"
            target="_blank"
@@ -202,7 +223,7 @@
           Shanda AI Research Tokyo
         </a>
       </span>,
-      working on procedural 3D generation with
+      where I worked on procedural 3D generation with
       <span class="highlight">
         <a href="https://lightchaserx.github.io/"
            target="_blank"
@@ -255,7 +276,7 @@
 
       <li>
         <div class="date">Nov. 2025</div>
-        <div>Paper accepted to <strong>WACV 2025</strong>: “Splannequin”. 🎉</div>
+        <div>Paper accepted to <strong>WACV 2026</strong>: “Splannequin”. 🎉</div>
       </li>
 
 
@@ -285,8 +306,47 @@
 
     
 <!-- Publications -->
-<section id="publications">
-  <h2>Publications</h2>
+<section id="publications" class="show-selected">
+  <div class="pub-head">
+    <h2>Publications</h2>
+    <div class="pub-tabs" role="tablist">
+      <button class="pub-tab active" data-filter="selected" role="tab">Selected</button>
+      <button class="pub-tab" data-filter="all" role="tab">All</button>
+    </div>
+  </div>
+
+<article class="card pub pub-other">
+    <video autoplay muted loop playsinline
+      style="width:120px; height:80px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
+      <source src="videos/pwm.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div>
+      <h3>Programmable World Model</h3>
+      <div class="meta">Zheng-Hui Huang*, Guixu Lin*, Jiacheng Lin, <span class="highlight">Yi-Chuan Huang</span>, Ruihan Yu, Muyao Niu, Siqi Yang, Yu-Lun Liu, Yung-Yu Chuang, Kaipeng Zhang, Zhixiang Wang (*Equal Contribution)</div>
+      <strong><span style="color: rgb(41, 129, 41); font-weight: bold;">ICLR 2027</span></strong>
+      <div class="links">
+        <a class="btn" href="https://arxiv.org/abs/2609.10540" target="_blank" rel="noopener">Paper</a>
+        <a class="btn" href="https://github.com/AlayaLab/pwm" target="_blank" rel="noopener">Code</a>
+        <a class="btn" href="https://alaya-lab.github.io/pwm/" target="_blank" rel="noopener">Project Page</a>
+      </div>
+    </div>
+  </article>
+
+<article class="card pub pub-other">
+    <img src="images/sprint3d.jpg" alt="Sprint3D preview" />
+    <div>
+      <h3>Sprint3D: Accelerating End-to-End 3D Asset Generation through Pipeline Optimization</h3>
+      <div class="meta">Sho Kuno, Ruihan Yu, Yonghao Yu, Guixu Lin, Lian Fu, Muyao Niu, Yu-Ju Tsai, Zheng-Hui Huang, <span class="highlight">Yi-Chuan Huang</span>, Siqi Yang, Fengbo Lan, Erwin Wu, Kaipeng Zhang, Zhixiang Wang</div>
+      <strong><span style="color: rgb(41, 129, 41); font-weight: bold;">ArXiv 2026</span></strong>
+      <div class="links">
+        <a class="btn" href="https://arxiv.org/abs/2611.16701" target="_blank" rel="noopener">Paper</a>
+        <a class="btn" href="https://github.com/AlayaLab/sprint3d" target="_blank" rel="noopener">Code</a>
+        <a class="btn" href="https://alaya-lab.github.io/sprint3d/" target="_blank" rel="noopener">Project Page</a>
+        <a class="btn" href="https://huggingface.co/AlayaLab/sprint3d" target="_blank" rel="noopener">Models</a>
+      </div>
+    </div>
+  </article>
 
 <article class="card pub">
     <video autoplay muted loop playsinline
@@ -358,7 +418,7 @@
   </video>     <div>
       <h3>Splannequin: Freezing Monocular Mannequin-Challenge Footage with Dual-Detection Splatting</h3>
       <div class="meta">Hao-Jen Chien, <span class="highlight">Yi-Chuan Huang</span>, Chung-Ho Wu, Wei-Lun Chao, Yu-Lun Liu </div>
-      <strong><span style="color: rgb(41, 129, 41); font-weight: bold;">WACV 2025</span></strong>
+      <strong><span style="color: rgb(41, 129, 41); font-weight: bold;">WACV 2026</span></strong>
 
       <p>Splannequin freezes dynamic Gaussian splats into crisp 3D scenes from monocular videos by anchoring artifacts to more reliable temporal states.</p>
       <div class="links">
@@ -371,7 +431,7 @@
 
 
 
-  <article class="card pub">
+  <article class="card pub pub-other">
   <video autoplay muted loop playsinline
     style="width:120px; height:80px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
     <source src="videos/aurafusion360-teaser.mp4" type="video/mp4" />
@@ -424,47 +484,36 @@
 
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-
-  <article class="card pub">
-  <img class="avatar" src="images/llama.png" alt="llama" />   <div>
-      <h3>Knowledge Distillation for Parameter-Efficient Large Language Models</h3>
-      <p>
-Distilled knowledge from LLaMA-3.2-3B-Instruct into a smaller LLaMA-3.2-1B-Instruct model, using WikiText-2 and combined KL/MSE loss, achieving a perplexity of 11.72 on the student model.
-      </p>
-      <div class="links">
-        <a class="btn" href="https://github.com/yichuanH/KD_llama_1B-Knowledge-Distillation-for-LLaMA-3.2-1B" target="_blank" rel="noopener">Code</a>
-         <a class="btn" href="https://huggingface.co/YiChuanH/llama1B-finetuned" target="_blank" rel="noopener">Model</a>
+    <!-- Work Experience -->
+    <section id="experience">
+      <h2>Work Experience</h2>
+      <div class="card">
+        <div class="exp">
+          <img class="exp-logo" src="images/alaya-lab.png" alt="Alaya Lab logo" />
+          <div>
+            <div class="date">Jul. 2026 – Dec. 2026</div>
+            <div class="exp-role">Research Intern</div>
+            <div class="exp-org">
+              <span class="highlight"><a href="https://alayalab.ai/" target="_blank" rel="noopener">Alaya Lab</a></span>,
+              <span class="highlight"><a href="https://jp.shanda.com/" target="_blank" rel="noopener">Shanda AI Research Tokyo</a></span>
+            </div>
+            <div class="exp-desc">Research on agentic procedural 3D generation. Developed a VLM-driven framework that lets code agents edit sophisticated, photorealistic procedural code for large-scale natural landscapes.</div>
+          </div>
+        </div>
       </div>
-    </div>
-  </article>
-
-    <article class="card pub">
-  <img class="avatar" src="images/apple.png" alt="llama" />   <div>
-      <h3>Layered Vectorization of Natural Images for Editable SVG Graphics</h3>
-      <p>
-       Converted natural images into layered SVGs for intuitive and editable graphics. Achieved structure-preserving vectorization for AI-assisted design and editing.
-      </p>
-      <div class="links">
-        <a class="btn" href="https://github.com/Su-Terry/Layered-Vectorization-Natural-Image" target="_blank" rel="noopener">Code</a>
-      </div>
-    </div>
-  </article>
-
-</section>
+    </section>
 
     <!-- Contact / Resume -->
     <section id="contact">
       <h2>Contact</h2>
       <div class="card">
-        <p>Email: <a href="mailto:jay@example.com">yichuanh.cs12@nycu.edu.tw</a></p>
+        <p>Email: <a href="mailto:yichuanh.cs12@nycu.edu.tw">yichuanh.cs12@nycu.edu.tw</a></p>
       </div>
     </section>
 
     <footer>
     <p><em>Proverbs 3:6</p>
-    <p>© <span id="year"></span> Yi-Chuan Huang · Last updated: June 2026</p>
+    <p>© <span id="year"></span> Yi-Chuan Huang · Last updated: Dec. 2026</p>
 </footer>
     
   </main>
@@ -483,5 +532,13 @@ Distilled knowledge from LLaMA-3.2-3B-Instruct into a smaller LLaMA-3.2-1B-Instr
     }, { rootMargin: '-40% 0px -55% 0px', threshold:[0, .4, 1] });
     sections.forEach(s => io.observe(s));
   </script>
+<script>
+  document.querySelectorAll('.pub-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.pub-tab').forEach(function(b){ b.classList.toggle('active', b===btn); });
+      document.getElementById('publications').classList.toggle('show-selected', btn.dataset.filter==='selected');
+    });
+  });
+</script>
 </body>
 </html>
