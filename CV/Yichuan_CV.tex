@@ -1,0 +1,148 @@
+% Yi-Chuan Huang -- CV
+% Build:  pdflatex Yichuan_CV.tex
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.45in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\raggedright
+
+% ---------- helpers ----------
+% body text: 9pt on 11pt
+\newcommand{\body}{\fontsize{9}{11}\selectfont}
+% author lists: 8.5pt italic
+\newcommand{\authorfont}{\fontsize{8.5}{9.5}\selectfont\itshape}
+\newcommand{\me}{\textbf{Yi-Chuan Huang}}
+
+% section heading with full-width rule
+\newcommand{\cvsection}[1]{%
+  \par\vspace{8.99pt}%
+  {\fontsize{12}{12}\selectfont\scshape #1}\par
+  \vspace{-7.3pt}\rule{\linewidth}{0.4pt}\par
+  \vspace{-0.9pt}%
+}
+
+% entry heading: #1 name (bold 10pt), #2 location, #3 role (italic), #4 dates
+\newcommand{\cventry}[4]{%
+  {\fontsize{10}{11}\selectfont\textbf{#1}\hfill #2}\par
+  {\body\itshape #3\hfill #4}\par
+}
+
+% label: text  (one line, 9pt)
+\newcommand{\cvitem}[2]{{\body\textbf{#1} #2}\par}
+
+% underlined project link
+\newcommand{\projlink}[1]{\hspace{0.957em}\href{#1}{\underline{\textit{Project Page}}}}
+
+% publication: #1 title, #2 authors, #3 venue, #4 description, #5 project url
+\newcommand{\pub}[5]{%
+  {\body\textbf{#1}}\par
+  {\authorfont #2\par}
+  {\body\textbf{#3} #4\projlink{#5}\par}
+}
+\newcommand{\pubgap}{\vspace{3pt}}
+
+\begin{document}
+\body
+
+% ================= Header =================
+\vspace*{-17.33pt}
+\begin{center}
+  {\fontsize{14.4}{14.4}\selectfont\bfseries Yi-Chuan Huang}\par
+  \vspace{4pt}
+  {\body (+886) 966-708-620\hspace{0.95em}\textbar\hspace{0.57em}\href{mailto:yichuanh.cs12@nycu.edu.tw}{yichuanh.cs12@nycu.edu.tw}\hspace{0.95em}\textbar\hspace{0.57em}\href{https://yichuanh.github.io/}{\underline{Personal Website}}}\par
+\end{center}
+\vspace{-8.99pt}
+
+% ================= Research Profile =================
+\cvsection{Research Profile}
+{\body Ph.D. candidate in Computer Science focusing on computer vision, 3D reconstruction, generative models, and agentic AI. Research expertise includes multi-view diffusion, neural rendering, 3D Gaussian Splatting, procedural generation, and VLM-driven agents.\par}
+
+% ================= Education =================
+\cvsection{Education}
+\vspace{1.29pt}
+\cventry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+        {Ph.D. Candidate in Computer Science}{Sep. 2023 -- Present}
+\cvitem{Advisor:}{Yu-Lun Liu\hspace{0.95em}\textbar\hspace{0.3em}\textbf{GPA:} 3.99/4.3}
+\cvitem{Selected Coursework:}{Deep Learning, Optimization Algorithms, Machine Learning for Signal Processing, Edge AI.}
+\vspace{4pt}
+\cventry{National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+        {M.S. in Applied Art}{Sep. 2021 -- Jun. 2023}
+\cvitem{Selected CS Coursework:}{Image Processing, Signal Processing, Computer Graphics.}
+
+% ================= Research Experience =================
+\cvsection{Research Experience}
+\vspace{0.78pt}
+\cventry{\href{https://alayalab.ai/}{Alaya Lab}, \href{https://jp.shanda.com/}{Shanda AI Research Tokyo}}{Tokyo, Japan}
+        {Research Intern}{Jul. 2026 -- Dec. 2026}
+\vspace{1.95pt}
+\begin{itemize}[leftmargin=12.15pt,labelsep=*,itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]
+  \body
+  \item \textbf{Procedural 3D Generation:} Developed InfiniDream for photorealistic, editable, and diverse 3D worlds, outperforming baselines across all object- and scene-level generation quality metrics.
+  \item \textbf{Controllable 3D Editing:} Designed Symbolically Constrained Editing (SCE) for structured manipulation of complex procedural codebases.
+  \item \textbf{Agentic AI:} Developed VLM-driven agents for 3D code generation, spatial reasoning, and iterative visual refinement.
+\end{itemize}
+
+% ================= Publications =================
+\cvsection{Selected Publications \& Preprints}
+\vspace{3.09pt}
+\pub{Voxify3D: Pixel Art Meets Volumetric Rendering}
+    {\me, Jie-Wen Chan, Hao-Jen Chien, Yu-Lun Liu.}
+    {CVPR 2026.}
+    {Differentiable 3D voxelization with multi-view pixel-art supervision, Gumbel-Softmax palette optimization, and CLIP-guided appearance control.}
+    {https://yichuanh.github.io/Voxify-3D/}
+\pubgap
+\pub{InfiniDream: Open-Ended Photorealistic 3D Worlds through Procedural Generation}
+    {\me, Hao-Jen Chien, Zheng-Hui Huang, Yu-Lun Liu, Kaipeng Zhang, Zhixiang Wang.}
+    {arXiv 2026.}
+    {VLM-driven generation of photorealistic, editable 3D worlds through procedural code generation and seed-controlled diversification.}
+    {https://yichuanh.github.io/infinidream-page/}
+\pubgap
+\pub{GaMO: Geometry-aware Multi-view Diffusion Outpainting for Sparse-View 3D Reconstruction}
+    {\me, Hao-Jen Chien, Chin-Yang Lin, Yin-Huan Chen, Yu-Lun Liu.}
+    {arXiv 2026; under review at CVPR 2027.}
+    {Zero-shot geometry-aware multi-view diffusion outpainting for sparse-view 3D reconstruction, improving existing reconstruction pipelines by up to 2.19\,dB in PSNR.}
+    {https://yichuanh.github.io/GaMO/}
+\pubgap
+\pub{Programmable World Model}
+    {Zheng-Hui Huang*, Guixu Lin*, Jiacheng Lin, \me, Ruihan Yu, Muyao Niu, Siqi Yang, Yu-Lun Liu, Yung-Yu Chuang, Kaipeng Zhang, Zhixiang Wang.}
+    {ICLR 2027.}
+    {Explicit-state world model in which a VLM-based agent writes executable world specifications, compiled into pixel-aligned controls for video-model rendering.}
+    {https://alaya-lab.github.io/pwm/}
+\pubgap
+\pub{Splannequin: Freezing Monocular Mannequin-Challenge Footage with Dual-Detection Splatting}
+    {Hao-Jen Chien, \me, Chung-Ho Wu, Wei-Lun Chao, Yu-Lun Liu.}
+    {WACV 2025.}
+    {Static 3D scene reconstruction from dynamic monocular videos using temporally anchored Gaussian Splatting.}
+    {https://chien90190.github.io/splannequin/}
+\pubgap
+\pub{AuraFusion360: Augmented Unseen Region Alignment for Reference-based 360\textdegree{} Unbounded Scene Inpainting}
+    {Chung-Ho Wu*, Yang-Jung Chen*, Ying-Huan Chen, Jie-Ying Lee, Bo-Hsu Ke, Chun-Wei Tuan Mu, \me, Chin-Yang Lin, Min-Hung Chen, Yen-Yu Lin, Yu-Lun Liu.}
+    {CVPR 2025.}
+    {Diffusion-guided 3D scene editing and geometrically consistent object removal through depth-aware Gaussian Splatting.}
+    {https://kkennethwu.github.io/aurafusion360/}
+
+% ================= Technical Skills =================
+\cvsection{Technical Skills}
+\vspace{0.55pt}
+\cvitem{Programming:}{Python, C/C++, JavaScript, HTML, CUDA (basic).}
+\cvitem{Research Expertise:}{Computer Vision, 3D Reconstruction, Generative Models, Agentic AI.}
+\cvitem{Frameworks \& Tools:}{PyTorch, OpenCV, Open3D, Blender, COLMAP, OpenGL, Unity, Linux.}
+
+% ================= Service & Honors =================
+\cvsection{Academic Service \& Honors}
+\vspace{0.1pt}
+\cvitem{Reviewer:}{CVPR, ICLR, IEEE TPAMI, Pacific Graphics.}
+\vspace{1pt}
+\cvitem{Teaching Assistant:}{Image and Video Generation, NYCU\hfill Sep. 2025}
+\vspace{1pt}
+\cvitem{Outstanding Teaching Assistant:}{Signals and Systems, NYCU\hfill Sep. 2024}
+
+\end{document}
